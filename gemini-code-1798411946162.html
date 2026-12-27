@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LA TURRA · Archivo de Carnaval (2025–2027)</title>
+  <style>
+    :root {
+      --bg-1: #0d0618; --bg-2: #1f0d38;
+      --glass: rgba(34, 18, 56, 0.82);
+      --gold: #ffbe0b; --pink: #ff006e;
+      --text: #fbf8ff; --muted: #cabbe3;
+      --border: rgba(255, 255, 255, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255,0,110,0.25), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(255,190,11,0.22), transparent 35%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      padding: 24px 16px 60px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    header.hero {
+      text-align: center; padding: 28px 20px;
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+    h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.5rem); color: var(--gold); }
+    .subtitle { margin: 8px 0 0; color: var(--muted); }
+    .tabs {
+      display: inline-flex; gap: 8px; margin-top: 18px; padding: 6px;
+      background: rgba(13,6,24,0.7); border: 1px solid var(--border); border-radius: 999px;
+    }
+    button.tab {
+      border: 0; background: transparent; color: var(--muted);
+      font-weight: 700; padding: 10px 20px; border-radius: 999px; cursor: pointer;
+    }
+    button.tab.active { background: var(--gold); color: #180b28; }
+    .year-banner {
+      margin: 18px 0; padding: 14px 18px; border-radius: 16px;
+      background: rgba(255,190,11,0.14); border: 1px solid rgba(255,190,11,0.3);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+    .year-banner strong { color: var(--gold); font-size: 1.15rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; margin-top: 16px;
+    }
+    .grid .card { margin-top: 0; }
+    .card h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--gold); }
+    .media-frame {
+      border-radius: 14px; overflow: hidden; background: #160929;
+      border: 1px solid var(--border); aspect-ratio: 4 / 3;
+      display: grid; place-items: center;
+    }
+    .media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .placeholder { padding: 14px; text-align: center; color: var(--gold); font-weight: 700; }
+    .placeholder small { display: block; color: var(--muted); margin-top: 6px; font-weight: 400; }
+    .video-box { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 14px; overflow: hidden; background: #08040e; }
+    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    pre.lyrics {
+      margin: 0; white-space: pre-wrap; font-family: inherit; line-height: 1.65;
+      background: rgba(14,7,26,0.65); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>LA TURRA</h1>
+      <p class="subtitle">Carnaval de Villar del Arzobispo · Archivo 2025–2027</p>
+      <div class="tabs">
+        <button class="tab" data-year="2025">Año 2025</button>
+        <button class="tab" data-year="2026">Año 2026</button>
+        <button class="tab active" data-year="2027">Año 2027</button>
+      </div>
+    </header>
+
+    <div class="year-banner">
+      <strong id="bannerYear">Carnaval 2027</strong>
+      <span id="bannerTitle"></span>
+    </div>
+
+    <section class="grid">
+      <article class="card"><h2>El Logo</h2><div class="media-frame" id="logoView"></div></article>
+      <article class="card"><h2>El Disfraz</h2><div class="media-frame" id="costumeView"></div></article>
+      <article class="card"><h2>Foto de la Murga</h2><div class="media-frame" id="groupView"></div></article>
+    </section>
+
+    <section class="card"><h2>Actuación en YouTube</h2><div id="videoView"></div></section>
+    <section class="card"><h2>Letra Completa</h2><pre class="lyrics" id="lyricsView"></pre></section>
+  </div>
+
+  <script>
+    const ARCHIVE = {
+      "2025": {
+        title: "No me döner la turra",
+        logo: "./2025-logo.jpg", costume: "./2025-disfraz.jpg", group: "./2025-grupo.jpg",
+        youtube: "https://youtu.be/9J2s3SSJBIM?si=xFNt2Xjg8y84ME8v",
+        lyrics: "NO ME DÖNER LA TURRA (2025)\n\nHola amigos, hoy es un día muy esperado para los chicos del kebab..."
+      },
+      "2026": {
+        title: "La turra que me dais",
+        logo: "./2026-logo.jpg", costume: "./2026-disfraz.jpg", group: "./2026-grupo.jpg",
+        youtube: "https://youtu.be/B5pkauvytVI?si=Vv61otGbiIO-ob97",
+        lyrics: "LA TURRA QUE ME DAIS (2026)\n\nMucha fiesta, oscuridad. Ahí dentro hay dos..."
+      },
+      "2027": {
+        title: "Asociación de Vecinos · Entre el eclipse y el bando, ¡aquí seguimos cantando!",
+        logo: "./2027-logo.jpg", costume: "./2027-disfraz.jpg", group: "./2027-grupo.jpg",
+        youtube: "https://youtu.be/6uTvAU4y6Ns?si=AYis8vdKRla7bhVZ",
+        lyrics: "ENTRE EL ECLIPSE Y EL BANDO, ¡AQUÍ SEGUIMOS CANTANDO!\n\n1. PRESENTACIÓN\n¡Atención, pueblo del Villar..."
+      }
+    };
+
+    let currentYear = "2027";
+    let overrides = {};
+    try { overrides = JSON.parse(localStorage.getItem("la_turra_v7") || "{}"); } catch (_) {}
+
+    function ytId(url) {
+      const m = (url || "").match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    function setImg(el, src, label) {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = label;
+      img.onerror = () => {
+        el.innerHTML = `<div class="placeholder">${label}<small>Sube ${src.replace("./","")} junto a index.html</small></div>`;
+      };
+      el.innerHTML = "";
+      el.appendChild(img);
+    }
+
+    function render() {
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.year === currentYear));
+      const d = { ...ARCHIVE[currentYear], ...(overrides[currentYear] || {}) };
+      document.getElementById("bannerYear").textContent = "Carnaval " + currentYear;
+      document.getElementById("bannerTitle").textContent = d.title;
+      setImg(document.getElementById("logoView"), d.logo, "LOGO " + currentYear);
+      setImg(document.getElementById("costumeView"), d.costume, "DISFRAZ " + currentYear);
+      setImg(document.getElementById("groupView"), d.group, "FOTO " + currentYear);
+
+      const id = ytId(d.youtube);
+      document.getElementById("videoView").innerHTML = id
+        ? `<div class="video-box"><iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe></div>`
+        : `<div class="placeholder">Sin vídeo</div>`;
+      document.getElementById("lyricsView").textContent = d.lyrics;
+    }
+
+    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+      currentYear = b.dataset.year;
+      render();
+    }));
+
+    render();
+  </script>
+</body>
+</html>
