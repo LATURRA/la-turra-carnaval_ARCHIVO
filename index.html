@@ -100,7 +100,7 @@
   <script>
     const ARCHIVE = {
       "2025": {
-        title: "NO ME DöNER LA TURRA",
+        title: "NO ME DÖNER LA TURRA",
         logo: "./2025-logo.jpg", costume: "./2025-disfraz.jpg", group: "./2025-grupo.jpeg",
         youtube: "https://youtu.be/9J2s3SSJBIM?si=xFNt2Xjg8y84ME8v",
         lyrics: `NO ME DÖNER LA TURRA
@@ -335,7 +335,8 @@ Morcas del mo-morro
 Pam pam pam
 Longanizas y chorizos chullas de palo y tocinico
 Longanizas y chorizos chullas de palo y tocinico
-¡Somos La Turra y esto es carnaval!`,
+¡Somos La Turra y esto es carnaval!`
+      },
       "2026": {
         title: "LA TURRA QUE ME DAIS",
         logo: "./2026-logo.jpeg", costume: "./2026-disfraz.JPG", group: "./2026-grupo.jpeg",
@@ -567,12 +568,13 @@ Echarle más leña que dura muy poco.
 Las cruces toda llena
 Y como ya dijo el moro
 Al oído le canto que este ratico
-Pa mi es un Tesoro.`,
+Pa mí es un Tesoro.`
+      },
       "2027": {
         title: "LA TURRA DE TUS VECINOS",
-       logo: "./2027-logo.jpeg", costume: "./2027-disfraz.jpeg", group: "./2027-grupo.jpeg",
+        logo: "./2027-logo.jpeg", costume: "./2027-disfraz.jpeg", group: "./2027-grupo.jpeg",
         youtube: "https://youtu.be/6uTvAU4y6Ns?si=AYis8vdKRla7bhVZ",
-       lyrics: `LA TURRA DE TUS VECINOS
+        lyrics: `LA TURRA DE TUS VECINOS
 
 1. PRESENTACIÓN
 
@@ -677,7 +679,8 @@ el cura, el alcalde y hasta la pastelería.
 Si alguno se ha picado, que se tome un dulce de Pindi Biscuit,
 o una cerveza en el Malos Pensamientos, ¡que así se olvida al fin!
 ¡Que viva el Carnaval de Villar, su gente y su humor,
-y que el año que viene nos pille con el cole nuevo... ¡por favor!`,
+y que el año que viene nos pille con el cole nuevo... ¡por favor!`
+      }
     };
 
     let currentYear = "2027";
@@ -693,35 +696,3 @@ y que el año que viene nos pille con el cole nuevo... ¡por favor!`,
       const img = document.createElement("img");
       img.src = src;
       img.alt = label;
-      img.onerror = () => {
-        el.innerHTML = `<div class="placeholder">${label}<small>Sube ${src.replace("./","")} junto a index.html</small></div>`;
-      };
-      el.innerHTML = "";
-      el.appendChild(img);
-    }
-
-    function render() {
-      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.year === currentYear));
-      const d = { ...ARCHIVE[currentYear], ...(overrides[currentYear] || {}) };
-      document.getElementById("bannerYear").textContent = "Carnaval " + currentYear;
-      document.getElementById("bannerTitle").textContent = d.title;
-      setImg(document.getElementById("logoView"), d.logo, "LOGO " + currentYear);
-      setImg(document.getElementById("costumeView"), d.costume, "DISFRAZ " + currentYear);
-      setImg(document.getElementById("groupView"), d.group, "FOTO " + currentYear);
-
-      const id = ytId(d.youtube);
-      document.getElementById("videoView").innerHTML = id
-        ? `<div class="video-box"><iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe></div>`
-        : `<div class="placeholder">Sin vídeo</div>`;
-      document.getElementById("lyricsView").textContent = d.lyrics;
-    }
-
-    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
-      currentYear = b.dataset.year;
-      render();
-    }));
-
-    render();
-  </script>
-</body>
-</html>
