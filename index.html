@@ -68,10 +68,17 @@
       background: rgba(14,7,26,0.65); border: 1px solid var(--border);
       border-radius: 14px; padding: 18px;
     }
+    .err-box {
+      margin-bottom: 16px; padding: 12px 16px; border-radius: 14px;
+      background: rgba(255, 0, 110, 0.2); border: 1px solid #ff006e;
+      color: #ffe3ef; font-size: 0.95rem; display: none;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div class="err-box" id="errBox"></div>
+
     <header class="hero">
       <h1>LA TURRA</h1>
       <p class="subtitle">Carnaval de Villar del Arzobispo · Archivo 2025–2027</p>
@@ -97,44 +104,605 @@
     <section class="card"><h2>Letra Completa</h2><pre class="lyrics" id="lyricsView"></pre></section>
   </div>
 
-  <script type="application/json" id="archive-data">
-  {
-    "2025": {
-      "title": "NO ME DÖNER LA TURRA",
-      "logo": "./2025-logo.jpg",
-      "costume": "./2025-disfraz.jpg",
-      "group": "./2025-grupo.jpeg",
-      "youtube": "https://youtu.be/9J2s3SSJBIM?si=xFNt2Xjg8y84ME8v",
-      "lyrics": "NO ME DÖNER LA TURRA\n\nHola amigos:\nHoy es un día muy esperado para los chicos del kebab\nHoy empieza el Ramadán y ¡también son las murgas!\nY aunque este traje vale para las dos, yo sólo celebro una.\nYo, aún soy musulmán, pero musulmán del Villar.\nAhora que ya somos amigos, os hablaré de mí.\nTe cuento mi viaje hasta aquí para llegar al Villar, desde Tánger.\nA Valencia llegué en una furgoneta cargada de amigos y allí cogí la chelvana.\nPero antes pasé por muchos, muchos sitios.\nAlmería, Alicante, Alcoy, Alpuente, Alcublas, Alcotas y al final Al Villar.\nAl final al Villar yo llegué y trabajo empecé a buscarme\nen Barquero trabajo encontré y me cayeron dos lagrimones\nLo malo de ser musulmán es que no puedo catar los jamones\nEn otro sitio trabajo busqué y al monte con Butano fui y al final aunque dos kebabs hay aquí yo otro montarme\ny al final aunque dos kebabs hay aquí yo otro montarme.\nSoy señorito y solo con salsa blanca mancharme.\ny desde que he llegado aquí Mr.\nMarroquí debes llamarme desde que he llegado aquí Mr.\nMarroquí debes llamarme\nDesde que he llegado aquí tú debes llamarme...\n¡Mr. Marroquí!\n¡Mr. Marroquí!\n¡Deja el hacha ahí!\n¡Oh cuidao! Que tiene el cable cruzao\nYa conoces al paliza que te acabo presentar,\nque venía a por chupitos pero no le sirvo más\nSi me pinta la fachada o me mea el local\nno me jodas como a Chema o te mando a Mustafa\nOh si, por Alá, a Batallas no se acerca más\nzas\nOh si, por Alá, mi primo Musta le hizo\nYa 'acostumbrado a la vida en el\nVillar\nHe pedido que en el bando me reciten el Corán\nEstoy todo el día rezando haciendo aaaaaa\nPa que en mi garito no se plante sanidad.\nOh si por Alá el kebab lo abrimos ya\nOh sí por Alá te lo trasquila Pablo\nJuan\nOh si por Alá el kebab lo abrimos ya\nOh si por Alá La Turra empieza ya\nAQUÍ ESTOY YO\nAquí estoy yo y mi corazón\nque me late igual que el vuestro\nAquí estoy yo y mi corazón\nun mar tuve que cruzar\nDe donde el sol abrazo y dejé a mis hermanos con toda mi familia\na ese lado de la orilla\nHaz caso no venimos a estorbar\nMalditos\nAy bandidos\nMalditas guerras\nMaldito es el grito\nQue no nos deja vivir aquí en paz\nVenimos de un cementerio\nComo Rafah\nComo en Iraq\nEncrucijados por el hecho de vivir justa mi vida como si yo fuera menos o el mundo ya fuera vuestro\nNo doy la cara por los que con balas violencia y desprecio\ntiran al suelo el esfuerzo De los que venimos a esta tierra para amar\nPero mira que esa excusa la sé ya\nLa de acusar y equivocarte al señalar\nLa de mirar color de piel y nada más\nDe no ver al que viene en traje fino con lo que roba llena maletas\nNi extranjero, ni invasor lo llamarás\nEse es amigo y no el pobre que cruzó el mar\nBuscándose la vida en otra tierra\nNo quiero pagas, ni na regalao, Quiero lejos esos fantasmas y lejos el miedo infundado\nQuiero vivir una vida de luz y esperanza\nPa poder llamarle mi casa al Villar y a España\nEsta es mi historia, mi vida\nHabría que ver vuestras pieles pasando por eso aquel día\nQue no soy villano, ni héroe ni ostias de nada\ndefiendo mi verdad entre dos fuegos.\nSoy un hombre con la dignidad intacta\nSALSEO A DOMICILIO\nNosotros en patinete repartimos\nkebabs\nDe to nos enteramos yendo de aquí\np'allá\nel menú va con salseo te echo kebab del bueno pero no es mi culpa si te sienta mal\nAlcaldable\nsi a ti no te ha votado nadie como espabile Carmen\nCañita de Vox concejal\nCorbellica,\nsu grasia no se actualiza yo que vengo de oriente y a veses me tira p'atrás\nNosotros en patinete repartimos\nkebabs\nDe to nos enteramos yendo de aquí\np'allá\nel menú va con salseo te echo kebab del bueno pero no es mi culpa si te sienta mal\nAy Elena,\ndejas a toas bien pretas la barra la verbena parese la universidad\nAy Carmina\nMenudas madejas lían\nSeguro que en la boda\nEl vestido era de ducaval\nNosotros en patinete repartimos\nkebabs\nDe to nos enteramos yendo de aquí\np'allá\nel menú va con salseo te echo kebab del bueno pero no es mi culpa si te sienta mal\nAy Virginia\npostureo de clavariesa\njunto a la mujer de Pin que aún no ha parao de ladrar\nLos festeros\nque vienen pintando fuerte\nmu bien montáis el lió\nViva la Virgen de La Pas\nAy Pajica\nPereses un troglodita\nTe pido un gin tonic Y tú me dices WAAAA\nFumé una cachimbita así así\nCon una perolera así así\nMe hizo la pililita así así\nY ahora sí que sí una mini vidalin\nUn día estaba hablando con un guardia\nEl tío me contaba a quién fue el que engancho\nUn chavalico que andaba muy perdido\nsurtidor\nNo seáis mangranas de bajar a la\nHabana todos con vuestros coches u os iréis pal balsón\nJavi espabila ya que con esta van un par las veces que te han quitado el carne por trasnochar.\nParadita a fumar shisha que él de la trompeta sin auga\nJoder menuda liada aquí por la carta puebla eh!\nUna feria medieval para celebrar que hace 700 años un obispo nos tiró del\nVillar y nos mandaron a Túnez\nPues que sepa el cura que le hemos robado el incienso para la shisha y que somos más del Villar que Crucita la del Chato Churrero\nAsí que Villarencamente, nos apuntamos a las jotas\nTú pensabas que yo me iba ir de aquí como es nuestro pueblo a to nos hemos de unir\nQue si es por la causa me apunto a las jotas\nQue aunque esté la Primi cantaré con\nConcha\nbailaré así, bailaré así, bailaré así, bailaré así.\nQue cachondeo\nLo de las obras en el pueblo\nSi entras por el convento\nNo quieras ir a casa de Amadeo\nVaya rodeo\nQue boquete en la ronda\nEsa zanja llega hasta Losa\nCon la calle las cruces cuando empiezan\nLa acabarán pa la siguiente feria de la carta puebla\nSi es que hasta veo normal, que tol pueblo este levantao, meterle asfalto en la baronía que no le caben más bocaos\nPues es que con estas carreteras las chelvanas no duran ná, van to los tornillos sueltos y al final mira que empastra\nCómo tambaleas en la chelvana\nVa volando una rueda aquí que pasa\nCuper esa ITV esta caducada\nMi patera era más apañada\nQué lío prim\nPonle un ruedín\nOstia como prende esa chelvana el agua tol reguero va a hacer falta\nEl chorrico del Pajuzo no hacía nada\nCon esa manguera no la apagaba\nLa lleva así y el Salvi así\nEl patio de Cantó huele a ceniza\nTiene to negra la cornisa y enfrente un local que piden pa pintar\nHan entrao a la Caja Rural\nChufi ahora tiene otra azotea que tapar\nPor mi condición me vinieron de inspección\nPero se equivocaron pues resulta que el ladrón\nNo era moro, tú qué piensas yo na más negocio con el hachís y el boquete de mi culo ya parece las minas de caolín.\nVolviendo un poco al tema de los robos esos saltando por to las casas robando a los abuelos pero los civiles quietos\nEs que de esta manera aquí no hay quien viva\nQue esto es una pena y de estos sinverguenzas te diré, te diré, te diré\nAhora diré lo que de estos pienso que yo vivo aquí un sueño y me parte el alma\nque viváis con miedo, que pa mi este pueblo\nes mi nueva casa, no merecéis esto Yo no puedo hacer nada, pero me cago en sus muertos y aunque suene a faltada, es lo que yo siento\nQue tos esos mangantes que rondan mi población\nno tienen vergüenza alguna ni tampoco educación\nque si yo llego a viejo y estoy en mi salón\nquiero estar tranquilico y sin miedo\n¿porque ellos ahora no?\nMe enamoré de una mujer\nCon musicales caderas\nQue en festivos y en verano Se maquillaba bien moderna\nEn la cabeza olía a pescado y en los pies olía a morca, y tatuada por mil daños\nEra tan sosa y descuidá que hasta el viernes no se duchaba y solo un día de febrero al oído le cantaba\nYo la rondaba cada noche, con tramusos y sin prisa, festeaba en la escalerica\nAhora le van pagar la cirugía y cuando la vea igual ya no la conozco\nOjalá cambien su nombre por mi amigo, su vecino Eterno Fernando\nMontero\nSeguiremos okupando en Carnavales, este balcón, todo su cuerpo y su hoguerica.\nUn besico, hasta pronto, ponte guapa...\nLas Cruces\nAunque hace poco hubo un desastre en nuestra tierra\ny aunque cagarse en los responsables sería una gesta\nMejor queremos agradecer estar aquí arriba\nQue a esto me agarro cuando lo demás va a la deriva\nAsí que acabando, voy a cantar, la suerte que tengo, yo y esta gente, al ser del Villar y estar aquí\nEs que en esta antigua Villa, la vida es otra cosa\nes más yo lo que diría, que aquí la\nvida es la ostia\nque tú no sabes la suerte, de tener siempre a tu gente bien cerca a tu familia a tus amigos y estén pa ti\nQue estos murgueros llevan dentro un Pindorro y un Chichón no olvidan a aquellos que amando esta fiesta los educó sean padres o madres, abuelos o abuelas, estén o ya no.\nVamos a dar un paseo, por aquí por el pueblo, sin ir muy deprisa, que todo lo que te importe sea con los nuestros, compartir la vida, si te fijas ves que hay vecinos que ayudar o charrar un ratico, con amigos que cansados, les cuesta la vida ese bachecico.\n¡Qué ese canalla quiere de ti que le abraces!\n¡Qué corra el tiempo pero sume en la balanza!\nque en este pueblo tenemos esa gran suerte\nde ser como una manada.\nAy Villar mío aprendamos tos de esto, pues el reír con los amigos lo primero.\nNi depresión, ni ansiedad hay en febrero\n¡Por eso soy carnavalero!\nSi lo que buscas es un coleguita que te arrope o un durum con salsa al corte\n¡Aquí en el kebab te espero!\n¡Aquí en el kebab te espero!\nRamadán ding dong\nRamadán ding ding dong\nRamadamadamadama ding dong\nRamadamadamadama ding\nRamadamadamadama ding dong\nRamadamadamadama ding\nhoy esta murga acaba aquí en carnaval chilaba visto muy cómodos aquí\nY los huevos haciéndonos ding dong son carnavales\nasí que gózalo tú\nPor el vino y las Morcas de arroz\nTengo un dilema, con mi religión\nLo prometo, le rezaré a Alá.\nSi Alá, si Ala\nA la morca del Villar.\nYo no hago más el maldito\nRamadán dan dan ding dong\nQue ahora sí que sí\nSolo al Villar yo peregrino\nHaré turrás aquí y comeremos jamón\nMorcas de arroz\nMorcas del mo-morro\nPam pam pam\nLonganizas y chorizos chullas de palo y tocinico\nLonganizas y chorizos chullas de palo y tocinico\n¡Somos La Turra y esto es carnaval!"
-    },
-    "2026": {
-      "title": "LA TURRA QUE ME DAIS",
-      "logo": "./2026-logo.jpeg",
-      "costume": "./2026-disfraz.JPG",
-      "group": "./2026-grupo.jpeg",
-      "youtube": "https://youtu.be/B5pkauvytVI?si=Vv61otGbiIO-ob97",
-      "lyrics": "LA TURRA QUE ME DAIS\n\nMucha fiesta, oscuridad\nAhí dentro hay dos, pa mí que han pintao, que aire más helau\nAquí han fumao\nYa está Felipe mareando, venga La Turra que me está dando\nSiempre son los mismos, a estos romanceros les estoy pidiendo y no me han comprao ni el Sanytol. No queda lejía y poco papel pa secar la parrusa la escoba torcida, la mopa podrida y yo con un mocho que suele ser negro y a mi me recuerda al codo de Koke y no se dan cuenta de lo que trabajo sentada en mi silla del cuarto de baño.\nMenos mal que una está encima y de largo es más lista que los licenciados de la comisión.\nUy noo!! Si esto tira pa lante porque mi\nWasap paise Gualapop\nLes vendo mil rifas, que la caja da un viaje. A Marrakech a Marrakech que no me la quiere comprar nadie. Se podrán quejar, que vendo yo la mitad las entradas y casi to lo de navidad.\nPorque vamos, entre loterías, la del niño, el bingo, rifa de los 6000 euros y la cesta de la Virgen de la Paz?\nOscuridad, que esto no está pagao\nQue no te digo na, lo que le ha costao entrar, a mi marido enchufao. Por eso cuando me enfado y me pongo en pie de guerra, no me toques los ovarios, que si no ¡Seguridad!\nAquí yo soy la jefa, lo limpio to las semanas\nEn la cubierta de noche currando de madrugada\nQuien a los yonkis aguanta, y se lo dice a la cara\nMe dicen medio llorando: Esta situación es inaguantable estaba meando con mi colega los dos estamos en el mismo váter porque nos da mucha vergüenza\nY me quedo asi mirándolos y les digo\nVenga tos pa fuera.\n¡VENGA TOS PA FUERA!\nCUANDO TÚ VAS\nPorque yo soy la que maneja todo ya podríais por lo menos tratarme bien, que aguantar esto aqui es insufrible y ya ni hablar de tanta droga y la mierda que hacéis.\nPanda de guarros que poca empatía vuestra casa no se como la tendréis con los de atletismo y los de entrena el baño este huele a baño de EGB.\nY yo te hablo de sexo seguro tanto deporte es un horror, aunque entre tantos cuerpos duros hasta yo me bajaba al pilón.\nCuando tu vas, Pazín ya está alli\nEsa soy yo, la que le cuenta to a Finín,\n¿Crees que me puedes rebatir?\nVais a mear, dos más por detrás ay que descaro, se a lo que vais no me hagas el lio porque sé que tu te estufaras.\nCuando tu vas, Pazin ya está allí esa soy yo, la que le cuenta to a Finín,\n¿crees que me puedes rebatir?\n¡Oscuridad! estais por criar\nTo lo que hago a mi me falta personal y entre tos me agobian, tos a mi me llaman...\ntos a mi me buscan alguno se caga..\notro mea fuera\ntos papel me piden\nTos me dan La Turra\n¡Todos buscan a Pazín!\nPOPURRÍ (PALITO)\nQue estoy cansa de oir a la gente contar sus penas en la puerta de mi garita\nY yo aquí, a lo mío, to lo llevo de cine sin pegar ni un solo grito\nAsí que te voy a enseñar como ser la ama de El Villar:\nPonte el jersey color morao\nPonte unos morros bien pintaos\nPonte una sillica al lao\nY atenta a cómo se hace esto\nPongo lejía al mocho y me enciendo un cigarrico, ese es mi rollo\nPongo la oreja, pon pon, me pega la turra Dani Boro.\nA mi Tonico, a mi Tonico lo han soltao\nA mi me han dicho que en la cárcel no le quieren\ny yo le digo que se vuelva pal Villar, que sin él aquí no hay na, que te cante yo este viernes\nA mi Chimico Corbellica han jubilao porque en el ayuntamiento no le quieren,\ny es que encima al pobre lo han denunciao por echar empindorrao el bando to los viernes\nUveT, guapo ¿ahora te echará Chimo los podcast? O mejor sacas esto\nPongo lejía al mocho y me enciendo un cigarrico, ese es mi rollo\nPongo la oreja, pon pon, me pega la turra Jabonero\nUveT, menuda peli llevas ni la Virgi paseando en Valdebebas\nMiralá bendice el cochecico y es que no tiene vergüenza pa arrimarse al cura nuevo\nVirginia, guapa ¿qué también quieres hacer debutar al cura?\nEl cura nuevo está tirandoles cañitos, futbolero el que más\nQue no se apunte al futsal\nO acabara aquí jugando\nEn mi baño están\nCARNAVAL\nVILLAD DEL ARZOBISPO\n2026\nCu cu cu cura\nCu cu cu cura\nDon Julio, padre ¿con los veteranos, y las veteranas?\nPongo lejía al mocho y me enciendo un cigarrico ese es mi rollo\nPongo la oreja, pon pon, me pega La Turra Teodoro.\nEl del medio de los swingers\nSe ma apareció en el Paji\nSe ma apareció y ma dicho:\nElvira guapa\nYo quiero que me des Un piquito nada más\nQuiero que me des un beso\nQue Alguno lo ve y se le pone tieso\nQuiero que me des un beso.\nPongo lejia al mocho y me enciendo un cigarrico ese es mi rollo\nPongo la oreja, pon pon, me pegan La Turra los del Morro.\nCon ristras que sobraban, se hace la coleta\nEl corista de los Kai Kai se parece al\nCigala\nCantan por conveniencia según sus preferencias\nOtro ano más están de lio en estas fechas\nYo no las comparto, aunque tu le eches pisto\nEs mi carniceria, de aqui soy el mas listo\nYo no junto morcas que saben a excremento,\nQuiere un comunicado violento.\nQue alguien vaya a comprar morcas al\nMorro, menuda pesada.\nLas morrudas lo suben al Instagram, ahi se los rellenaban.\nPongo lejia al mocho y me enciendo un cigarrico ese es mi rollo\nPongo la oreja, pon pon, me pega La Turra Chimo el Rullo.\nLa ruleta, empezó a girar\nAronico, fue desde El Villar El cautivo, le ha jodido vivo\nAhí has fallao rollico, y se escuchó clarico:\nA POR EL BOTE OÉ\nDESCANSO VERBENA Y EL BINGO\nPOPURRÍ (PALITO, PALITO)\nEstoy en mi caseta y se me queda mirándome\nMe piensa sin ropa en su cuarto fregándole\nEn Losa están mu salidos copón\nMe ve con el cigarro y me agacho a por papel,\nCon cuidadico por si atrás estuviese él\nÉl quiere que cometa un error:\nYo no sé, donde coño se habrá metido Y es que ese rubio quiere bailar conmigo\nEl que sale de la barra es Felipe\nJoder no me da tiempo a esconderme\nYa viene pa acá, madre que cansino Como se ponga turra, se despiste un Poquico, le meto el palico.\nÉl me dice que quiere hablar conmigo\nYo le digo que tengo a mi marido\nÉl contesta que no le importa hacerse un trio conmigo.\nEste año daN pa hablar las obras de El\nVillar\nHan plantao dos ponás adoquinás ahí na más entrar\nSi un camión entra, gira, sale directo hacia un árbol\nY aun así si vas a decirles na Dicen si está ahí, es por algo\nPa joder\nO que\nComo los banquicos contra la pared\nPa joder\nO que\nAra somos hermanos de un francés\nPa joder\nO que\nUnas farolas que sin gafas de sol no te ves\nO que\nY ara el sala te pide:\nBatus un pabelloncico\nQue este no es competitivo\nQue este se ha quedao chiquico\nLe meto a una silla una patá\nMe he dao cien hostias con varas de\nMetal\nEl suelo se apega de la fiesta pasá\nY el calvo os empezó a vacilar\nSin Richi no ganáis na\nSin Kok@ no ganáis na\nStop, dame un piti\nMiami me lo confirmó\nMaduritos todos ellos son\nDonald Trump haznos el favor\nQue luego me los como yo.\nPallí que fueron los colegas\nMiami a tos los invito\nSe gastaron toas las perras\nAun pagando ni una se acercó\nSe pasearon por la NASA Y un astronauta alucino\nLe deslumbró el melón de Cacha\nDesde el espacio exterior\nPanisa con su fachada\nParese el cuartelico\nTodo pintado de verde\nComo el bancal de sandias rayadas\nLe han robado de todo\nLe han quitado pintura\nAlgo cambió en el huerto\nMiraba el busto de toda la vida\nEra él Vicente Liatas\nAhora es cabeza verde\nEra él Vicente Liatas\nAhora es cabeza verde\nYo, iba paseando por nuestro mercao Y en la cola a mi me dió por pensar qué mira cómo ha cambiado el pueblo desde que era pequeña, que esto no para ahora todos al consum a comprar que pocas tiendas nos quedan ya ví que las cajas de autopago han puesto ni te dan las gracias ni te van a mirar
-Que algo en la vida nos ha cambiaó\nTos van de prisa con algo por hacer que yo lo que hace tiempo que echo de menos ser un pueblo con ganas de querernos bien\nPor sonreirnos nadie nos va cobrar y preguntarnos si todo nos va bien\nQue en el pueblo hay que ser la excepcion y la proxima canción te la cantes conmigo.\nMe queda una na más\nPal pueblo que me vio crecer\nSi un día cuelgo la bayeta\nYo tendré un cigarrico pa fumar contigo\nEn un banquico en la plaza este viernes disfrutando y sabiendo que esto se acaba la próxima canción te la cantes conmigo\nMe queda una na más\nPal pueblo que vió crecer\nSi un dia cuelgo la bayeta\nYo tendré un cigarrico pa fumar contigo\nEn un banquico en la plaza este viernes disfrutando y sabiendo que esto se acaba, mi corazón cantaba algo como\nLlevo todo el año currando\nQue se me ha hecho más largo\nQue el camino del entierro\nLlevo mucho tiempo esperando\nQue emprendan los del centro.\nMira que ya son Carnavales\nLas botargas ya salen\nEdredón, cuerda y cesto\nVamos a montarla a lo grande\nQue hoy hay fiesta en mi pueblo.\nEl disfraz en la percha\nChimo ya con el bombo\nYa está encendida la hoguera\nEcharle más leña\nque dura muy poco.\nLas cruces toda llena\nY como ya dijo el moro\nAl oído le canto que este ratico\nPa mi es un Tesoro.\nYa han tirado el primer churrinazo\nYo el disfraz ya me he puesto, porque esto es mi vicio\nQue alegría ver las escuelas, desfilar con los niños.\nYá estamos juntos bailando, aquí tos disfrutando, con la morca del centro\nPa mí el bocata más grande\nEcha pisto del güeno.\nEl disfraz en la percha\nChimo ya con el bombo\nYa está encendida la hoguera\nEcharle más leña que dura muy poco.\nLas cruces toda llena\nY como ya dijo el moro\nAl oído le canto que este ratico\nPa mí es un Tesoro.
-Que Las Cruces brillan, que la van llenando\nAntorchas prendidas, que da igual las penas\nNo me perdería, por nada del mundo, que esto es alegria.\nPero tú eres la reina\nLo que yo más anoro\nAy! soy tu planidera\nSiempre a tu vera\nAl ritmo del bombo.\nEl disfraz en la percha\nChimo ya con el bombo\nYa está encendida la hoguera\nEcharle más leña que dura muy poco.\nLas cruces toda llena\nY como ya dijo el moro\nAl oído le canto que este ratico\nPa mí es un Tesoro."
-    },
-    "2027": {
-      "title": "LA TURRA DE TUS VECINOS",
-      "logo": "./2027-logo.jpeg",
-      "costume": "./2027-disfraz.jpeg",
-      "group": "./2027-grupo.jpeg",
-      "youtube": "https://youtu.be/6uTvAU4y6Ns?si=AYis8vdKRla7bhVZ",
-      "lyrics": "LA TURRA DE TUS VECINOS\n\n1. PRESENTACIÓN\n\n(Música: ritmo alegre y marchoso, tipo pasacalle o charanga)\n\n¡Atención, pueblo del Villar,\nque ya está aquí el Carnaval!\nEl año pasado el tiempo nos fastidió el plan\ny nos tocó celebrarlo al final de febrero en plan especial...\n¡Pero aquí estamos de nuevo, con ganas de criticar,\nporque este año hay temazos que no se pueden callar!\n\nCon la Morca por delante y el churrinazo en la mano,\nvamos a darle caña a todo el mundo, paisano:\na las obras, al cole, a la boda del año,\ny a los bandos por WhatsApp, que ya son un desengaño.\n¡Que suene el bombo y la caja, que empieza la función,\nque hoy en Villar del Arzobispo manda el humor y la canción!\n\n2. PASODOBLE (Al centenario del colegio de abajo y al nuevo cole)\n\n(Música: pasodoble sentimental pero con puyita política al final)\n\nCien años cumple el colegio,\nel de abajo, el de toda la vida,\npor sus aulas han pasado\ngeneraciones enteras de este pueblo que no olvida.\nQué orgullo ver esa historia,\ncuántos recuerdos, qué gran emoción,\npero hoy las ganas de fiesta\nse mezclan con la reivindicación.\n\nPorque el colegio nuevo\nsigue metido en un cajón,\nque lo aprobaron en el 23\ny no hay manera ni solución.\nQue si la Generalitat, que si el papeleo, que si no hay un duro...\n¡Cien años cumple el de abajo\ny a este paso el nuevo no llega seguro!\n\n3. CUPLÉS (Con estribillo pegadizo)\n\n(Música: tono ligero y picarón para que el público entre en el chiste)\n\nCuplé 1: Política, bandos y reformas\nEn 2027 vuelven las elecciones, ¡qué emoción!\nM. Ángeles repite, ya ha hecho el anuncio en televisión.\nY Javi Cantó también anda en la pelea, ¡vaya tensión!\nA ver quién se lleva el gato al agua y el bastón.\nEntre tanto reforma en el pueblo:\nla Plaza del Minero patas arriba, ¡qué desesperación!\ny las \"islas climáticas\" en la Ronda de la Baronía,\nque en vez de quitar el calor, te dan una insolación.\nY encima el bando oficial y el bando de WhatsApp,\nque entre uno y otro ¡no hay quien se entere de la mitad!\n\nCuplé 2: El Kikario, los vándalos y el Patronato\nVaya año movidito hemos tenido en la localidad,\nentre incendios en el monte y vándalos en la piscina, ¡qué barbaridad!\nMenos mal que está el Kikario patrullando con la placa,\nque en cuanto ve un lío saca la porra y te aplaca.\nY qué decir del Patronato, con Miguel en lo musical,\nque entre ensayos y batutas ya parece un general.\nY la Asociación de Carnavales, con el cartero al timón,\nrepartiendo certificados… ¡y mucha organización!\n\nCuplé 3: El fútbol, la boda y la moda\nEl césped del campo de fútbol por fin lo van a arreglar,\nque antes botaba el balón y se te iba a la Serranía a parar.\nY hablando de cosas bonitas: ¡la boda del Vidalín!\nHubo más fiesta y más copa que en la plaza del festín.\nPero lo más moderno del pueblo, lo juro por mi madre,\nson los therians paseando... ¡como perros por la calle!\nYo creía que eran disfraces, pero no, es una identidad...\n¡En el pueblo ya no hay churros, ahora hay jauría en libertad!\n\nEstribillo (se canta después de cada cuplé):\nPindi Biscuit tiene dulces, ¡qué rica está la pastelería!\nEl Bar Malos Pensamientos, ahora en manos de Rumanía.\nEntre el eclipse, el Mundial y tanta tontería...\n¡En Villar del Arzobispo se vive con alegría!\n\n4. POPURRÍ (Remate rápido y bailable)\n\n(Cambios rápidos de ritmo, ideal para disfraces y coreografía)\n\n(Ritmo de rumba / popurrí festivo)\nQue si el habla churra tuvo su universidad,\nque si un parapentista acabó en el hospital...\n¡En Villar pasa de todo, no hace falta viajar,\nsi tienes todos los salseos sin salir del bar!\n\n(Ritmo de reguetón o disco lento para el cierre)\nEl 2026 ya se nos fue,\ncon el eclipse mirando al cielo sin ver...\nY el Mundial que nos trajo más de un sofocón,\npero en la Morca siempre hay diversión.\n\n(Subida final con charanga a todo volumen)\nQue nos perdonen los políticos, el cartero y la policía,\nel cura, el alcalde y hasta la pastelería.\nSi alguno se ha picado, que se tome un dulce de Pindi Biscuit,\no una cerveza en el Malos Pensamientos, ¡que así se olvida al fin!\n¡Que viva el Carnaval de Villar, su gente y su humor,\ny que el año que viene nos pille con el cole nuevo... ¡por favor!"
-    }
-  }
-  </script>
-
   <script>
-    let ARCHIVE = {};
-    try {
-      ARCHIVE = JSON.parse(document.getElementById("archive-data").textContent);
-    } catch (err) {
-      document.getElementById("lyricsView").textContent = "Error al leer los datos: " + err.message;
-    }
+    window.addEventListener("error", (e) => {
+      const box = document.getElementById("errBox");
+      if (box) {
+        box.style.display = "block";
+        box.textContent = "Error en la página: " + (e.message || "revisa index.html");
+      }
+    });
+
+    const ARCHIVE = {
+      "2025": {
+        title: "NO ME DÖNER LA TURRA",
+        logo: "./2025-logo.jpg",
+        costume: "./2025-disfraz.jpg",
+        group: "./2025-grupo.jpeg",
+        youtube: "https://youtu.be/9J2s3SSJBIM?si=xFNt2Xjg8y84ME8v",
+        lyrics: `NO ME DÖNER LA TURRA
+
+Hola amigos:
+Hoy es un día muy esperado para los chicos del kebab
+Hoy empieza el Ramadán y ¡también son las murgas!
+Y aunque este traje vale para las dos, yo sólo celebro una.
+Yo, aún soy musulmán, pero musulmán del Villar.
+Ahora que ya somos amigos, os hablaré de mí.
+Te cuento mi viaje hasta aquí para llegar al Villar, desde Tánger.
+A Valencia llegué en una furgoneta cargada de amigos y allí cogí la chelvana.
+Pero antes pasé por muchos, muchos sitios.
+Almería, Alicante, Alcoy, Alpuente, Alcublas, Alcotas y al final Al Villar.
+Al final al Villar yo llegué y trabajo empecé a buscarme
+en Barquero trabajo encontré y me cayeron dos lagrimones
+Lo malo de ser musulmán es que no puedo catar los jamones
+En otro sitio trabajo busqué y al monte con Butano fui y al final aunque dos kebabs hay aquí yo otro montarme
+y al final aunque dos kebabs hay aquí yo otro montarme.
+Soy señorito y solo con salsa blanca mancharme.
+y desde que he llegado aquí Mr.
+Marroquí debes llamarme desde que he llegado aquí Mr.
+Marroquí debes llamarme
+Desde que he llegado aquí tú debes llamarme...
+¡Mr. Marroquí!
+¡Mr. Marroquí!
+¡Deja el hacha ahí!
+¡Oh cuidao! Que tiene el cable cruzao
+Ya conoces al paliza que te acabo presentar,
+que venía a por chupitos pero no le sirvo más
+Si me pinta la fachada o me mea el local
+no me jodas como a Chema o te mando a Mustafa
+Oh si, por Alá, a Batallas no se acerca más
+zas
+Oh si, por Alá, mi primo Musta le hizo
+Ya 'acostumbrado a la vida en el
+Villar
+He pedido que en el bando me reciten el Corán
+Estoy todo el día rezando haciendo aaaaaa
+Pa que en mi garito no se plante sanidad.
+Oh si por Alá el kebab lo abrimos ya
+Oh sí por Alá te lo trasquila Pablo
+Juan
+Oh si por Alá el kebab lo abrimos ya
+Oh si por Alá La Turra empieza ya
+AQUÍ ESTOY YO
+Aquí estoy yo y mi corazón
+que me late igual que el vuestro
+Aquí estoy yo y mi corazón
+un mar tuve que cruzar
+De donde el sol abrazo y dejé a mis hermanos con toda mi familia
+a ese lado de la orilla
+Haz caso no venimos a estorbar
+Malditos
+Ay bandidos
+Malditas guerras
+Maldito es el grito
+Que no nos deja vivir aquí en paz
+Venimos de un cementerio
+Como Rafah
+Como en Iraq
+Encrucijados por el hecho de vivir justa mi vida como si yo fuera menos o el mundo ya fuera vuestro
+No doy la cara por los que con balas violencia y desprecio
+tiran al suelo el esfuerzo De los que venimos a esta tierra para amar
+Pero mira que esa excusa la sé ya
+La de acusar y equivocarte al señalar
+La de mirar color de piel y nada más
+De no ver al que viene en traje fino con lo que roba llena maletas
+Ni extranjero, ni invasor lo llamarás
+Ese es amigo y no el pobre que cruzó el mar
+Buscándose la vida en otra tierra
+No quiero pagas, ni na regalao, Quiero lejos esos fantasmas y lejos el miedo infundado
+Quiero vivir una vida de luz y esperanza
+Pa poder llamarle mi casa al Villar y a España
+Esta es mi historia, mi vida
+Habría que ver vuestras pieles pasando por eso aquel día
+Que no soy villano, ni héroe ni ostias de nada
+defiendo mi verdad entre dos fuegos.
+Soy un hombre con la dignidad intacta
+SALSEO A DOMICILIO
+Nosotros en patinete repartimos
+kebabs
+De to nos enteramos yendo de aquí
+p'allá
+el menú va con salseo te echo kebab del bueno pero no es mi culpa si te sienta mal
+Alcaldable
+si a ti no te ha votado nadie como espabile Carmen
+Cañita de Vox concejal
+Corbellica,
+su grasia no se actualiza yo que vengo de oriente y a veses me tira p'atrás
+Nosotros en patinete repartimos
+kebabs
+De to nos enteramos yendo de aquí
+p'allá
+el menú va con salseo te echo kebab del bueno pero no es mi culpa si te sienta mal
+Ay Elena,
+dejas a toas bien pretas la barra la verbena parese la universidad
+Ay Carmina
+Menudas madejas lían
+Seguro que en la boda
+El vestido era de ducaval
+Nosotros en patinete repartimos
+kebabs
+De to nos enteramos yendo de aquí
+p'allá
+el menú va con salseo te echo kebab del bueno pero no es mi culpa si te sienta mal
+Ay Virginia
+postureo de clavariesa
+junto a la mujer de Pin que aún no ha parao de ladrar
+Los festeros
+que vienen pintando fuerte
+mu bien montáis el lió
+Viva la Virgen de La Pas
+Ay Pajica
+Pereses un troglodita
+Te pido un gin tonic Y tú me dices WAAAA
+Fumé una cachimbita así así
+Con una perolera así así
+Me hizo la pililita así así
+Y ahora sí que sí una mini vidalin
+Un día estaba hablando con un guardia
+El tío me contaba a quién fue el que engancho
+Un chavalico que andaba muy perdido
+surtidor
+No seáis mangranas de bajar a la
+Habana todos con vuestros coches u os iréis pal balsón
+Javi espabila ya que con esta van un par las veces que te han quitado el carne por trasnochar.
+Paradita a fumar shisha que él de la trompeta sin auga
+Joder menuda liada aquí por la carta puebla eh!
+Una feria medieval para celebrar que hace 700 años un obispo nos tiró del
+Villar y nos mandaron a Túnez
+Pues que sepa el cura que le hemos robado el incienso para la shisha y que somos más del Villar que Crucita la del Chato Churrero
+Así que Villarencamente, nos apuntamos a las jotas
+Tú pensabas que yo me iba ir de aquí como es nuestro pueblo a to nos hemos de unir
+Que si es por la causa me apunto a las jotas
+Que aunque esté la Primi cantaré con
+Concha
+bailaré así, bailaré así, bailaré así, bailaré así.
+Que cachondeo
+Lo de las obras en el pueblo
+Si entras por el convento
+No quieras ir a casa de Amadeo
+Vaya rodeo
+Que boquete en la ronda
+Esa zanja llega hasta Losa
+Con la calle las cruces cuando empiezan
+La acabarán pa la siguiente feria de la carta puebla
+Si es que hasta veo normal, que tol pueblo este levantao, meterle asfalto en la baronía que no le caben más bocaos
+Pues es que con estas carreteras las chelvanas no duran ná, van to los tornillos sueltos y al final mira que empastra
+Cómo tambaleas en la chelvana
+Va volando una rueda aquí que pasa
+Cuper esa ITV esta caducada
+Mi patera era más apañada
+Qué lío prim
+Ponle un ruedín
+Ostia como prende esa chelvana el agua tol reguero va a hacer falta
+El chorrico del Pajuzo no hacía nada
+Con esa manguera no la apagaba
+La lleva así y el Salvi así
+El patio de Cantó huele a ceniza
+Tiene to negra la cornisa y enfrente un local que piden pa pintar
+Han entrao a la Caja Rural
+Chufi ahora tiene otra azotea que tapar
+Por mi condición me vinieron de inspección
+Pero se equivocaron pues resulta que el ladrón
+No era moro, tú qué piensas yo na más negocio con el hachís y el boquete de mi culo ya parece las minas de caolín.
+Volviendo un poco al tema de los robos esos saltando por to las casas robando a los abuelos pero los civiles quietos
+Es que de esta manera aquí no hay quien viva
+Que esto es una pena y de estos sinverguenzas te diré, te diré, te diré
+Ahora diré lo que de estos pienso que yo vivo aquí un sueño y me parte el alma
+que viváis con miedo, que pa mi este pueblo
+es mi nueva casa, no merecéis esto Yo no puedo hacer nada, pero me cago en sus muertos y aunque suene a faltada, es lo que yo siento
+Que tos esos mangantes que rondan mi población
+no tienen vergüenza alguna ni tampoco educación
+que si yo llego a viejo y estoy en mi salón
+quiero estar tranquilico y sin miedo
+¿porque ellos ahora no?
+Me enamoré de una mujer
+Con musicales caderas
+Que en festivos y en verano Se maquillaba bien moderna
+En la cabeza olía a pescado y en los pies olía a morca, y tatuada por mil daños
+Era tan sosa y descuidá que hasta el viernes no se duchaba y solo un día de febrero al oído le cantaba
+Yo la rondaba cada noche, con tramusos y sin prisa, festeaba en la escalerica
+Ahora le van pagar la cirugía y cuando la vea igual ya no la conozco
+Ojalá cambien su nombre por mi amigo, su vecino Eterno Fernando
+Montero
+Seguiremos okupando en Carnavales, este balcón, todo su cuerpo y su hoguerica.
+Un besico, hasta pronto, ponte guapa...
+Las Cruces
+Aunque hace poco hubo un desastre en nuestra tierra
+y aunque cagarse en los responsables sería una gesta
+Mejor queremos agradecer estar aquí arriba
+Que a esto me agarro cuando lo demás va a la deriva
+Así que acabando, voy a cantar, la suerte que tengo, yo y esta gente, al ser del Villar y estar aquí
+Es que en esta antigua Villa, la vida es otra cosa
+es más yo lo que diría, que aquí la
+vida es la ostia
+que tú no sabes la suerte, de tener siempre a tu gente bien cerca a tu familia a tus amigos y estén pa ti
+Que estos murgueros llevan dentro un Pindorro y un Chichón no olvidan a aquellos que amando esta fiesta los educó sean padres o madres, abuelos o abuelas, estén o ya no.
+Vamos a dar un paseo, por aquí por el pueblo, sin ir muy deprisa, que todo lo que te importe sea con los nuestros, compartir la vida, si te fijas ves que hay vecinos que ayudar o charrar un ratico, con amigos que cansados, les cuesta la vida ese bachecico.
+¡Qué ese canalla quiere de ti que le abraces!
+¡Qué corra el tiempo pero sume en la balanza!
+que en este pueblo tenemos esa gran suerte
+de ser como una manada.
+Ay Villar mío aprendamos tos de esto, pues el reír con los amigos lo primero.
+Ni depresión, ni ansiedad hay en febrero
+¡Por eso soy carnavalero!
+Si lo que buscas es un coleguita que te arrope o un durum con salsa al corte
+¡Aquí en el kebab te espero!
+¡Aquí en el kebab te espero!
+Ramadán ding dong
+Ramadán ding ding dong
+Ramadamadamadama ding dong
+Ramadamadamadama ding
+Ramadamadamadama ding dong
+Ramadamadamadama ding
+hoy esta murga acaba aquí en carnaval chilaba visto muy cómodos aquí
+Y los huevos haciéndonos ding dong son carnavales
+así que gózalo tú
+Por el vino y las Morcas de arroz
+Tengo un dilema, con mi religión
+Lo prometo, le rezaré a Alá.
+Si Alá, si Ala
+A la morca del Villar.
+Yo no hago más el maldito
+Ramadán dan dan ding dong
+Que ahora sí que sí
+Solo al Villar yo peregrino
+Haré turrás aquí y comeremos jamón
+Morcas de arroz
+Morcas del mo-morro
+Pam pam pam
+Longanizas y chorizos chullas de palo y tocinico
+Longanizas y chorizos chullas de palo y tocinico
+¡Somos La Turra y esto es carnaval!`
+      },
+      "2026": {
+        title: "LA TURRA QUE ME DAIS",
+        logo: "./2026-logo.jpeg",
+        costume: "./2026-disfraz.JPG",
+        group: "./2026-grupo.jpeg",
+        youtube: "https://youtu.be/B5pkauvytVI?si=Vv61otGbiIO-ob97",
+        lyrics: `LA TURRA QUE ME DAIS
+
+Mucha fiesta, oscuridad
+Ahí dentro hay dos, pa mí que han pintao, que aire más helau
+Aquí han fumao
+Ya está Felipe mareando, venga La Turra que me está dando
+Siempre son los mismos, a estos romanceros les estoy pidiendo y no me han comprao ni el Sanytol. No queda lejía y poco papel pa secar la parrusa la escoba torcida, la mopa podrida y yo con un mocho que suele ser negro y a mi me recuerda al codo de Koke y no se dan cuenta de lo que trabajo sentada en mi silla del cuarto de baño.
+Menos mal que una está encima y de largo es más lista que los licenciados de la comisión.
+Uy noo!! Si esto tira pa lante porque mi
+Wasap paise Gualapop
+Les vendo mil rifas, que la caja da un viaje. A Marrakech a Marrakech que no me la quiere comprar nadie. Se podrán quejar, que vendo yo la mitad las entradas y casi to lo de navidad.
+Porque vamos, entre loterías, la del niño, el bingo, rifa de los 6000 euros y la cesta de la Virgen de la Paz?
+Oscuridad, que esto no está pagao
+Que no te digo na, lo que le ha costao entrar, a mi marido enchufao. Por eso cuando me enfado y me pongo en pie de guerra, no me toques los ovarios, que si no ¡Seguridad!
+Aquí yo soy la jefa, lo limpio to las semanas
+En la cubierta de noche currando de madrugada
+Quien a los yonkis aguanta, y se lo dice a la cara
+Me dicen medio llorando: Esta situación es inaguantable estaba meando con mi colega los dos estamos en el mismo váter porque nos da mucha vergüenza
+Y me quedo asi mirándolos y les digo
+Venga tos pa fuera.
+¡VENGA TOS PA FUERA!
+CUANDO TÚ VAS
+Porque yo soy la que maneja todo ya podríais por lo menos tratarme bien, que aguantar esto aqui es insufrible y ya ni hablar de tanta droga y la mierda que hacéis.
+Panda de guarros que poca empatía vuestra casa no se como la tendréis con los de atletismo y los de entrena el baño este huele a baño de EGB.
+Y yo te hablo de sexo seguro tanto deporte es un horror, aunque entre tantos cuerpos duros hasta yo me bajaba al pilón.
+Cuando tu vas, Pazín ya está alli
+Esa soy yo, la que le cuenta to a Finín,
+¿Crees que me puedes rebatir?
+Vais a mear, dos más por detrás ay que descaro, se a lo que vais no me hagas el lio porque sé que tu te estufaras.
+Cuando tu vas, Pazin ya está allí esa soy yo, la que le cuenta to a Finín,
+¿crees que me puedes rebatir?
+¡Oscuridad! estais por criar
+To lo que hago a mi me falta personal y entre tos me agobian, tos a mi me llaman...
+tos a mi me buscan alguno se caga..
+otro mea fuera
+tos papel me piden
+Tos me dan La Turra
+¡Todos buscan a Pazín!
+POPURRÍ (PALITO)
+Que estoy cansa de oir a la gente contar sus penas en la puerta de mi garita
+Y yo aquí, a lo mío, to lo llevo de cine sin pegar ni un solo grito
+Así que te voy a enseñar como ser la ama de El Villar:
+Ponte el jersey color morao
+Ponte unos morros bien pintaos
+Ponte una sillica al lao
+Y atenta a cómo se hace esto
+Pongo lejía al mocho y me enciendo un cigarrico, ese es mi rollo
+Pongo la oreja, pon pon, me pega la turra Dani Boro.
+A mi Tonico, a mi Tonico lo han soltao
+A mi me han dicho que en la cárcel no le quieren
+y yo le digo que se vuelva pal Villar, que sin él aquí no hay na, que te cante yo este viernes
+A mi Chimico Corbellica han jubilao porque en el ayuntamiento no le quieren,
+y es que encima al pobre lo han denunciao por echar empindorrao el bando to los viernes
+UveT, guapo ¿ahora te echará Chimo los podcast? O mejor sacas esto
+Pongo lejía al mocho y me enciendo un cigarrico, ese es mi rollo
+Pongo la oreja, pon pon, me pega la turra Jabonero
+UveT, menuda peli llevas ni la Virgi paseando en Valdebebas
+Miralá bendice el cochecico y es que no tiene vergüenza pa arrimarse al cura nuevo
+Virginia, guapa ¿qué también quieres hacer debutar al cura?
+El cura nuevo está tirandoles cañitos, futbolero el que más
+Que no se apunte al futsal
+O acabara aquí jugando
+En mi baño están
+CARNAVAL
+VILLAD DEL ARZOBISPO
+2026
+Cu cu cu cura
+Cu cu cu cura
+Don Julio, padre ¿con los veteranos, y las veteranas?
+Pongo lejía al mocho y me enciendo un cigarrico ese es mi rollo
+Pongo la oreja, pon pon, me pega La Turra Teodoro.
+El del medio de los swingers
+Se ma apareció en el Paji
+Se ma apareció y ma dicho:
+Elvira guapa
+Yo quiero que me des Un piquito nada más
+Quiero que me des un beso
+Que Alguno lo ve y se le pone tieso
+Quiero que me des un beso.
+Pongo lejia al mocho y me enciendo un cigarrico ese es mi rollo
+Pongo la oreja, pon pon, me pegan La Turra los del Morro.
+Con ristras que sobraban, se hace la coleta
+El corista de los Kai Kai se parece al
+Cigala
+Cantan por conveniencia según sus preferencias
+Otro ano más están de lio en estas fechas
+Yo no las comparto, aunque tu le eches pisto
+Es mi carniceria, de aqui soy el mas listo
+Yo no junto morcas que saben a excremento,
+Quiere un comunicado violento.
+Que alguien vaya a comprar morcas al
+Morro, menuda pesada.
+Las morrudas lo suben al Instagram, ahi se los rellenaban.
+Pongo lejia al mocho y me enciendo un cigarrico ese es mi rollo
+Pongo la oreja, pon pon, me pega La Turra Chimo el Rullo.
+La ruleta, empezó a girar
+Aronico, fue desde El Villar El cautivo, le ha jodido vivo
+Ahí has fallao rollico, y se escuchó clarico:
+A POR EL BOTE OÉ
+DESCANSO VERBENA Y EL BINGO
+POPURRÍ (PALITO, PALITO)
+Estoy en mi caseta y se me queda mirándome
+Me piensa sin ropa en su cuarto fregándole
+En Losa están mu salidos copón
+Me ve con el cigarro y me agacho a por papel,
+Con cuidadico por si atrás estuviese él
+Él quiere que cometa un error:
+Yo no sé, donde coño se habrá metido Y es que ese rubio quiere bailar conmigo
+El que sale de la barra es Felipe
+Joder no me da tiempo a esconderme
+Ya viene pa acá, madre que cansino Como se ponga turra, se despiste un Poquico, le meto el palico.
+Él me dice que quiere hablar conmigo
+Yo le digo que tengo a mi marido
+Él contesta que no le importa hacerse un trio conmigo.
+Este año daN pa hablar las obras de El
+Villar
+Han plantao dos ponás adoquinás ahí na más entrar
+Si un camión entra, gira, sale directo hacia un árbol
+Y aun así si vas a decirles na Dicen si está ahí, es por algo
+Pa joder
+O que
+Como los banquicos contra la pared
+Pa joder
+O que
+Ara somos hermanos de un francés
+Pa joder
+O que
+Unas farolas que sin gafas de sol no te ves
+O que
+Y ara el sala te pide:
+Batus un pabelloncico
+Que este no es competitivo
+Que este se ha quedao chiquico
+Le meto a una silla una patá
+Me he dao cien hostias con varas de
+Metal
+El suelo se apega de la fiesta pasá
+Y el calvo os empezó a vacilar
+Sin Richi no ganáis na
+Sin Kok@ no ganáis na
+Stop, dame un piti
+Miami me lo confirmó
+Maduritos todos ellos son
+Donald Trump haznos el favor
+Que luego me los como yo.
+Pallí que fueron los colegas
+Miami a tos los invito
+Se gastaron toas las perras
+Aun pagando ni una se acercó
+Se pasearon por la NASA Y un astronauta alucino
+Le deslumbró el melón de Cacha
+Desde el espacio exterior
+Panisa con su fachada
+Parese el cuartelico
+Todo pintado de verde
+Como el bancal de sandias rayadas
+Le han robado de todo
+Le han quitado pintura
+Algo cambió en el huerto
+Miraba el busto de toda la vida
+Era él Vicente Liatas
+Ahora es cabeza verde
+Era él Vicente Liatas
+Ahora es cabeza verde
+Yo, iba paseando por nuestro mercao Y en la cola a mi me dió por pensar qué mira cómo ha cambiado el pueblo desde que era pequeña, que esto no para ahora todos al consum a comprar que pocas tiendas nos quedan ya ví que las cajas de autopago han puesto ni te dan las gracias ni te van a mirar
+Que algo en la vida nos ha cambiaó
+Tos van de prisa con algo por hacer que yo lo que hace tiempo que echo de menos ser un pueblo con ganas de querernos bien
+Por sonreirnos nadie nos va cobrar y preguntarnos si todo nos va bien
+Que en el pueblo hay que ser la excepcion y la proxima canción te la cantes conmigo.
+Me queda una na más
+Pal pueblo que me vio crecer
+Si un día cuelgo la bayeta
+Yo tendré un cigarrico pa fumar contigo
+En un banquico en la plaza este viernes disfrutando y sabiendo que esto se acaba la próxima canción te la cantes conmigo
+Me queda una na más
+Pal pueblo que vió crecer
+Si un dia cuelgo la bayeta
+Yo tendré un cigarrico pa fumar contigo
+En un banquico en la plaza este viernes disfrutando y sabiendo que esto se acaba, mi corazón cantaba algo como
+Llevo todo el año currando
+Que se me ha hecho más largo
+Que el camino del entierro
+Llevo mucho tiempo esperando
+Que emprendan los del centro.
+Mira que ya son Carnavales
+Las botargas ya salen
+Edredón, cuerda y cesto
+Vamos a montarla a lo grande
+Que hoy hay fiesta en mi pueblo.
+El disfraz en la percha
+Chimo ya con el bombo
+Ya está encendida la hoguera
+Echarle más leña
+que dura muy poco.
+Las cruces toda llena
+Y como ya dijo el moro
+Al oído le canto que este ratico
+Pa mi es un Tesoro.
+Ya han tirado el primer churrinazo
+Yo el disfraz ya me he puesto, porque esto es mi vicio
+Que alegría ver las escuelas, desfilar con los niños.
+Yá estamos juntos bailando, aquí tos disfrutando, con la morca del centro
+Pa mí el bocata más grande
+Echa pisto del güeno.
+El disfraz en la percha
+Chimo ya con el bombo
+Ya está encendida la hoguera
+Echarle más leña que dura muy poco.
+Las cruces toda llena
+Y como ya dijo el moro
+Al oído le canto que este ratico
+Pa mí es un Tesoro.
+Que Las Cruces brillan, que la van llenando
+Antorchas prendidas, que da igual las penas
+No me perdería, por nada del mundo, que esto es alegria.
+Pero tú eres la reina
+Lo que yo más anoro
+Ay! soy tu planidera
+Siempre a tu vera
+Al ritmo del bombo.
+El disfraz en la percha
+Chimo ya con el bombo
+Ya está encendida la hoguera
+Echarle más leña que dura muy poco.
+Las cruces toda llena
+Y como ya dijo el moro
+Al oído le canto que este ratico
+Pa mí es un Tesoro.`
+      },
+      "2027": {
+        title: "LA TURRA DE TUS VECINOS",
+        logo: "./2027-logo.jpeg",
+        costume: "./2027-disfraz.jpeg",
+        group: "./2027-grupo.jpeg",
+        youtube: "https://youtu.be/6uTvAU4y6Ns?si=AYis8vdKRla7bhVZ",
+        lyrics: `LA TURRA DE TUS VECINOS
+
+1. PRESENTACIÓN
+
+(Música: ritmo alegre y marchoso, tipo pasacalle o charanga)
+
+¡Atención, pueblo del Villar,
+que ya está aquí el Carnaval!
+El año pasado el tiempo nos fastidió el plan
+y nos tocó celebrarlo al final de febrero en plan especial...
+¡Pero aquí estamos de nuevo, con ganas de criticar,
+porque este año hay temazos que no se pueden callar!
+
+Con la Morca por delante y el churrinazo en la mano,
+vamos a darle caña a todo el mundo, paisano:
+a las obras, al cole, a la boda del año,
+y a los bandos por WhatsApp, que ya son un desengaño.
+¡Que suene el bombo y la caja, que empieza la función,
+que hoy en Villar del Arzobispo manda el humor y la canción!
+
+2. PASODOBLE (Al centenario del colegio de abajo y al nuevo cole)
+
+(Música: pasodoble sentimental pero con puyita política al final)
+
+Cien años cumple el colegio,
+el de abajo, el de toda la vida,
+por sus aulas han pasado
+generaciones enteras de este pueblo que no olvida.
+Qué orgullo ver esa historia,
+cuántos recuerdos, qué gran emoción,
+pero hoy las ganas de fiesta
+se mezclan con la reivindicación.
+
+Porque el colegio nuevo
+sigue metido en un cajón,
+que lo aprobaron en el 23
+y no hay manera ni solución.
+Que si la Generalitat, que si el papeleo, que si no hay un duro...
+¡Cien años cumple el de abajo
+y a este paso el nuevo no llega seguro!
+
+3. CUPLÉS (Con estribillo pegadizo)
+
+(Música: tono ligero y picarón para que el público entre en el chiste)
+
+Cuplé 1: Política, bandos y reformas
+En 2027 vuelven las elecciones, ¡qué emoción!
+M. Ángeles repite, ya ha hecho el anuncio en televisión.
+Y Javi Cantó también anda en la pelea, ¡vaya tensión!
+A ver quién se lleva el gato al agua y el bastón.
+Entre tanto reforma en el pueblo:
+la Plaza del Minero patas arriba, ¡qué desesperación!
+y las "islas climáticas" en la Ronda de la Baronía,
+que en vez de quitar el calor, te dan una insolación.
+Y encima el bando oficial y el bando de WhatsApp,
+que entre uno y otro ¡no hay quien se entere de la mitad!
+
+Cuplé 2: El Kikario, los vándalos y el Patronato
+Vaya año movidito hemos tenido en la localidad,
+entre incendios en el monte y vándalos en la piscina, ¡qué barbaridad!
+Menos mal que está el Kikario patrullando con la placa,
+que en cuanto ve un lío saca la porra y te aplaca.
+Y qué decir del Patronato, con Miguel en lo musical,
+que entre ensayos y batutas ya parece un general.
+Y la Asociación de Carnavales, con el cartero al timón,
+repartiendo certificados… ¡y mucha organización!
+
+Cuplé 3: El fútbol, la boda y la moda
+El césped del campo de fútbol por fin lo van a arreglar,
+que antes botaba el balón y se te iba a la Serranía a parar.
+Y hablando de cosas bonitas: ¡la boda del Vidalín!
+Hubo más fiesta y más copa que en la plaza del festín.
+Pero lo más moderno del pueblo, lo juro por mi madre,
+son los therians paseando... ¡como perros por la calle!
+Yo creía que eran disfraces, pero no, es una identidad...
+¡En el pueblo ya no hay churros, ahora hay jauría en libertad!
+
+Estribillo (se canta después de cada cuplé):
+Pindi Biscuit tiene dulces, ¡qué rica está la pastelería!
+El Bar Malos Pensamientos, ahora en manos de Rumanía.
+Entre el eclipse, el Mundial y tanta tontería...
+¡En Villar del Arzobispo se vive con alegría!
+
+4. POPURRÍ (Remate rápido y bailable)
+
+(Cambios rápidos de ritmo, ideal para disfraces y coreografía)
+
+(Ritmo de rumba / popurrí festivo)
+Que si el habla churra tuvo su universidad,
+que si un parapentista acabó en el hospital...
+¡En Villar pasa de todo, no hace falta viajar,
+si tienes todos los salseos sin salir del bar!
+
+(Ritmo de reguetón o disco lento para el cierre)
+El 2026 ya se nos fue,
+con el eclipse mirando al cielo sin ver...
+Y el Mundial que nos trajo más de un sofocón,
+pero en la Morca siempre hay diversión.
+
+(Subida final con charanga a todo volumen)
+Que nos perdonen los políticos, el cartero y la policía,
+el cura, el alcalde y hasta la pastelería.
+Si alguno se ha picado, que se tome un dulce de Pindi Biscuit,
+o una cerveza en el Malos Pensamientos, ¡que así se olvida al fin!
+¡Que viva el Carnaval de Villar, su gente y su humor,
+y que el año que viene nos pille con el cole nuevo... ¡por favor!`
+      }
+    };
 
     let currentYear = "2027";
     let overrides = {};
