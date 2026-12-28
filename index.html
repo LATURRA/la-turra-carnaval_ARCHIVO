@@ -71,11 +71,24 @@
       background: rgba(14,7,26,0.65); border: 1px solid var(--border);
       border-radius: 14px; padding: 18px;
     }
-    .secret-note {
-      margin-top: 12px; padding: 12px 16px; border-radius: 14px;
-      background: rgba(255, 0, 110, 0.12); border: 1px solid rgba(255, 0, 110, 0.35);
-      color: #ffd7e8; font-size: 0.92rem; display: none; text-align: center;
+    .lock-card {
+      text-align: center; padding: 36px 20px;
+      background: var(--glass); border: 1px solid rgba(255, 0, 110, 0.35);
+      border-radius: 22px; display: none;
     }
+    .lock-icon { font-size: 3rem; line-height: 1; margin-bottom: 12px; }
+    .lock-title { margin: 0; font-size: 1.45rem; color: var(--gold); }
+    .lock-sub { margin: 8px 0 22px; color: var(--muted); }
+    .countdown {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+    }
+    .cd-box {
+      min-width: 92px; padding: 14px 12px; border-radius: 16px;
+      background: rgba(13, 6, 24, 0.78); border: 1px solid var(--border);
+    }
+    .cd-num { display: block; font-size: 2rem; font-weight: 800; color: var(--gold); }
+    .cd-lbl { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .lock-hint { margin-top: 20px; font-size: 0.82rem; color: rgba(202, 187, 227, 0.65); }
     .err-box {
       margin-bottom: 16px; padding: 12px 16px; border-radius: 14px;
       background: rgba(255, 0, 110, 0.2); border: 1px solid #ff006e;
@@ -95,13 +108,25 @@
         <button class="tab active" data-year="2026">Año 2026</button>
         <button class="tab" data-year="2027">Año 2027</button>
       </div>
-      <div class="secret-note" id="secretNote">Archivo 2027 sin publicar todavía.</div>
     </header>
 
     <div class="year-banner">
       <strong id="bannerYear">Carnaval 2026</strong>
       <span id="bannerTitle"></span>
     </div>
+
+    <section class="lock-card" id="lockCard">
+      <div class="lock-icon">🔒</div>
+      <h2 class="lock-title">Archivo 2027 bloqueado</h2>
+      <p class="lock-sub">Se abre automáticamente el <strong>05/02/2027 a las 00:00</strong> (hora de España).</p>
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-lbl">Días</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-lbl">Horas</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-lbl">Min</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdSecs">--</span><span class="cd-lbl">Seg</span></div>
+      </div>
+      <p class="lock-hint">Borrador interno de comparsa.</p>
+    </section>
 
     <div id="contentArea">
       <section class="grid">
@@ -123,6 +148,9 @@
         box.textContent = "Error en la página: " + (e.message || "revisa index.html");
       }
     });
+
+    // 05/02/2027 00:00:00 hora de España (CET, UTC+1 en febrero)
+    const UNLOCK_2027_MS = new Date("2027-02-05T00:00:00+01:00").getTime();
 
     const ARCHIVE = {
       "2025": {
@@ -321,7 +349,7 @@ Las Cruces
 Aunque hace poco hubo un desastre en nuestra tierra
 y aunque cagarse en los responsables sería una gesta
 Mejor queremos agradecer estar aquí arriba
-Que a esto me agarro cuando lo demás va a la deriva
+Que a esto me agarro cuando lo demás va a a deriva
 Así que acabando, voy a cantar, la suerte que tengo, yo y esta gente, al ser del Villar y estar aquí
 Es que en esta antigua Villa, la vida es otra cosa
 es más yo lo que diría, que aquí la
@@ -610,6 +638,7 @@ Pa mí es un Tesoro.`
 
 1. PRESENTACIÓN
 
+(Música: ritmo alegre y marchoso, tipo pasacalle o charanga)
 
 ¡Atención, pueblo del Villar,
 que ya está aquí el Carnaval!
@@ -625,8 +654,9 @@ y a los bandos por WhatsApp, que ya son un desengaño.
 ¡Que suene el bombo y la caja, que empieza la función,
 que hoy en Villar del Arzobispo manda el humor y la canción!
 
-2. PASODOBLE 
+2. PASODOBLE (Al centenario del colegio de abajo y al nuevo cole)
 
+(Música: pasodoble sentimental pero con puyita política al final)
 
 Cien años cumple el colegio,
 el de abajo, el de toda la vida,
@@ -645,8 +675,9 @@ Que si la Generalitat, que si el papeleo, que si no hay un duro...
 ¡Cien años cumple el de abajo
 y a este paso el nuevo no llega seguro!
 
-3. CUPLÉS 
+3. CUPLÉS (Con estribillo pegadizo)
 
+(Música: tono ligero y picarón para que el público entre en el chiste)
 
 Cuplé 1: Política, bandos y reformas
 En 2027 vuelven las elecciones, ¡qué emoción!
@@ -686,20 +717,23 @@ El Bar Malos Pensamientos, ahora en manos de Rumanía.
 Entre el eclipse, el Mundial y tanta tontería...
 ¡En Villar del Arzobispo se vive con alegría!
 
-4. POPURRÍ 
+4. POPURRÍ (Remate rápido y bailable)
 
+(Cambios rápidos de ritmo, ideal para disfraces y coreografía)
 
+(Ritmo de rumba / popurrí festivo)
 Que si el habla churra tuvo su universidad,
 que si un parapentista acabó en el hospital...
 ¡En Villar pasa de todo, no hace falta viajar,
 si tienes todos los salseos sin salir del bar!
 
+(Ritmo de reguetón o disco lento para el cierre)
 El 2026 ya se nos fue,
 con el eclipse mirando al cielo sin ver...
 Y el Mundial que nos trajo más de un sofocón,
 pero en la Morca siempre hay diversión.
 
-
+(Subida final con charanga a todo volumen)
 Que nos perdonen los políticos, el cartero y la policía,
 el cura, el alcalde y hasta la pastelería.
 Si alguno se ha picado, que se tome un dulce de Pindi Biscuit,
@@ -731,21 +765,40 @@ y que el año que viene nos pille con el cole nuevo... ¡por favor!`
       el.appendChild(img);
     }
 
+    function updateCountdown() {
+      const diff = Math.max(0, UNLOCK_2027_MS - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+
+      if (diff === 0 && currentYear === "2027") {
+        render();
+      }
+    }
+
     function render() {
       document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.year === currentYear));
 
-      const note = document.getElementById("secretNote");
+      const lockCard = document.getElementById("lockCard");
       const content = document.getElementById("contentArea");
+      const is2027Locked = currentYear === "2027" && !secret2027Unlocked && Date.now() < UNLOCK_2027_MS;
 
-      if (currentYear === "2027" && !secret2027Unlocked) {
+      if (is2027Locked) {
         document.getElementById("bannerYear").textContent = "Carnaval 2027";
-        document.getElementById("bannerTitle").textContent = "";
-        note.style.display = "block";
+        document.getElementById("bannerTitle").textContent = "Bloqueado hasta el 05/02/2027";
+        lockCard.style.display = "block";
         content.style.display = "none";
+        updateCountdown();
         return;
       }
 
-      note.style.display = "none";
+      lockCard.style.display = "none";
       content.style.display = "block";
 
       const d = { ...(ARCHIVE[currentYear] || {}), ...(overrides[currentYear] || {}) };
@@ -784,6 +837,12 @@ y que el año que viene nos pille con el cole nuevo... ¡por favor!`
         });
       }
     });
+
+    setInterval(() => {
+      if (currentYear === "2027" && !secret2027Unlocked) {
+        updateCountdown();
+      }
+    }, 1000);
 
     render();
   </script>
