@@ -38,6 +38,7 @@
     button.tab {
       border: 0; background: transparent; color: var(--muted);
       font-weight: 700; padding: 10px 20px; border-radius: 999px; cursor: pointer;
+      user-select: none;
     }
     button.tab.active { background: var(--gold); color: #180b28; }
     .year-banner {
@@ -56,9 +57,11 @@
     .media-frame {
       border-radius: 14px; overflow: hidden; background: #160929;
       border: 1px solid var(--border); aspect-ratio: 4 / 3;
-      display: grid; place-items: center;
+      display: grid; place-items: center; padding: 8px;
     }
-    .media-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-frame img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
     .placeholder { padding: 14px; text-align: center; color: var(--gold); font-weight: 700; }
     .placeholder small { display: block; color: var(--muted); margin-top: 6px; font-weight: 400; }
     .video-box { position: relative; padding-bottom: 56.25%; height: 0; border-radius: 14px; overflow: hidden; background: #08040e; }
@@ -67,6 +70,11 @@
       margin: 0; white-space: pre-wrap; font-family: inherit; line-height: 1.65;
       background: rgba(14,7,26,0.65); border: 1px solid var(--border);
       border-radius: 14px; padding: 18px;
+    }
+    .secret-note {
+      margin-top: 12px; padding: 12px 16px; border-radius: 14px;
+      background: rgba(255, 0, 110, 0.12); border: 1px solid rgba(255, 0, 110, 0.35);
+      color: #ffd7e8; font-size: 0.92rem; display: none; text-align: center;
     }
     .err-box {
       margin-bottom: 16px; padding: 12px 16px; border-radius: 14px;
@@ -84,24 +92,27 @@
       <p class="subtitle">Carnaval de Villar del Arzobispo · Archivo 2025–2027</p>
       <div class="tabs">
         <button class="tab" data-year="2025">Año 2025</button>
-        <button class="tab" data-year="2026">Año 2026</button>
-        <button class="tab active" data-year="2027">Año 2027</button>
+        <button class="tab active" data-year="2026">Año 2026</button>
+        <button class="tab" data-year="2027">Año 2027</button>
       </div>
+      <div class="secret-note" id="secretNote">Archivo 2027 sin publicar todavía.</div>
     </header>
 
     <div class="year-banner">
-      <strong id="bannerYear">Carnaval 2027</strong>
+      <strong id="bannerYear">Carnaval 2026</strong>
       <span id="bannerTitle"></span>
     </div>
 
-    <section class="grid">
-      <article class="card"><h2>LOGO</h2><div class="media-frame" id="logoView"></div></article>
-      <article class="card"><h2>DISFRAZ</h2><div class="media-frame" id="costumeView"></div></article>
-      <article class="card"><h2>FOTO</h2><div class="media-frame" id="groupView"></div></article>
-    </section>
+    <div id="contentArea">
+      <section class="grid">
+        <article class="card"><h2>LOGO</h2><div class="media-frame" id="logoView"></div></article>
+        <article class="card"><h2>DISFRAZ</h2><div class="media-frame" id="costumeView"></div></article>
+        <article class="card"><h2>FOTO</h2><div class="media-frame" id="groupView"></div></article>
+      </section>
 
-    <section class="card"><h2>Actuación en YouTube</h2><div id="videoView"></div></section>
-    <section class="card"><h2>Letra Completa</h2><pre class="lyrics" id="lyricsView"></pre></section>
+      <section class="card"><h2>Actuación en YouTube</h2><div id="videoView"></div></section>
+      <section class="card"><h2>Letra Completa</h2><pre class="lyrics" id="lyricsView"></pre></section>
+    </div>
   </div>
 
   <script>
@@ -599,7 +610,6 @@ Pa mí es un Tesoro.`
 
 1. PRESENTACIÓN
 
-(Música: ritmo alegre y marchoso, tipo pasacalle o charanga)
 
 ¡Atención, pueblo del Villar,
 que ya está aquí el Carnaval!
@@ -615,9 +625,8 @@ y a los bandos por WhatsApp, que ya son un desengaño.
 ¡Que suene el bombo y la caja, que empieza la función,
 que hoy en Villar del Arzobispo manda el humor y la canción!
 
-2. PASODOBLE (Al centenario del colegio de abajo y al nuevo cole)
+2. PASODOBLE 
 
-(Música: pasodoble sentimental pero con puyita política al final)
 
 Cien años cumple el colegio,
 el de abajo, el de toda la vida,
@@ -636,9 +645,8 @@ Que si la Generalitat, que si el papeleo, que si no hay un duro...
 ¡Cien años cumple el de abajo
 y a este paso el nuevo no llega seguro!
 
-3. CUPLÉS (Con estribillo pegadizo)
+3. CUPLÉS 
 
-(Música: tono ligero y picarón para que el público entre en el chiste)
 
 Cuplé 1: Política, bandos y reformas
 En 2027 vuelven las elecciones, ¡qué emoción!
@@ -678,23 +686,20 @@ El Bar Malos Pensamientos, ahora en manos de Rumanía.
 Entre el eclipse, el Mundial y tanta tontería...
 ¡En Villar del Arzobispo se vive con alegría!
 
-4. POPURRÍ (Remate rápido y bailable)
+4. POPURRÍ 
 
-(Cambios rápidos de ritmo, ideal para disfraces y coreografía)
 
-(Ritmo de rumba / popurrí festivo)
 Que si el habla churra tuvo su universidad,
 que si un parapentista acabó en el hospital...
 ¡En Villar pasa de todo, no hace falta viajar,
 si tienes todos los salseos sin salir del bar!
 
-(Ritmo de reguetón o disco lento para el cierre)
 El 2026 ya se nos fue,
 con el eclipse mirando al cielo sin ver...
 Y el Mundial que nos trajo más de un sofocón,
 pero en la Morca siempre hay diversión.
 
-(Subida final con charanga a todo volumen)
+
 Que nos perdonen los políticos, el cartero y la policía,
 el cura, el alcalde y hasta la pastelería.
 Si alguno se ha picado, que se tome un dulce de Pindi Biscuit,
@@ -704,7 +709,9 @@ y que el año que viene nos pille con el cole nuevo... ¡por favor!`
       }
     };
 
-    let currentYear = "2027";
+    let currentYear = "2026";
+    let secret2027Unlocked = false;
+    let last2027Tap = 0;
     let overrides = {};
     try { overrides = JSON.parse(localStorage.getItem("la_turra_v7") || "{}"); } catch (_) {}
 
@@ -726,6 +733,21 @@ y que el año que viene nos pille con el cole nuevo... ¡por favor!`
 
     function render() {
       document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.year === currentYear));
+
+      const note = document.getElementById("secretNote");
+      const content = document.getElementById("contentArea");
+
+      if (currentYear === "2027" && !secret2027Unlocked) {
+        document.getElementById("bannerYear").textContent = "Carnaval 2027";
+        document.getElementById("bannerTitle").textContent = "";
+        note.style.display = "block";
+        content.style.display = "none";
+        return;
+      }
+
+      note.style.display = "none";
+      content.style.display = "block";
+
       const d = { ...(ARCHIVE[currentYear] || {}), ...(overrides[currentYear] || {}) };
       document.getElementById("bannerYear").textContent = "Carnaval " + currentYear;
       document.getElementById("bannerTitle").textContent = d.title || "";
@@ -740,10 +762,28 @@ y que el año que viene nos pille con el cole nuevo... ¡por favor!`
       document.getElementById("lyricsView").textContent = d.lyrics || "";
     }
 
-    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
-      currentYear = b.dataset.year;
-      render();
-    }));
+    document.querySelectorAll(".tab").forEach(b => {
+      b.addEventListener("click", () => {
+        const year = b.dataset.year;
+        if (year === "2027") {
+          const now = Date.now();
+          if (now - last2027Tap < 500) {
+            secret2027Unlocked = true;
+          }
+          last2027Tap = now;
+        }
+        currentYear = year;
+        render();
+      });
+
+      if (b.dataset.year === "2027") {
+        b.addEventListener("dblclick", () => {
+          secret2027Unlocked = true;
+          currentYear = "2027";
+          render();
+        });
+      }
+    });
 
     render();
   </script>
